@@ -6,24 +6,30 @@
 {% block styles %}
 <link rel="stylesheet" href="/assets/scss/iconly.scss">
 <style>
+    :root { --dash-accent: #435ebe; }
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
     .modern-dash .card {
         border: 1px solid rgba(100, 116, 139, 0.14);
         border-radius: 1rem;
         box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
         transition: transform 0.18s ease, box-shadow 0.18s ease;
+        animation: fadeUp 0.35s ease both;
     }
     .modern-dash .kpi-card:hover {
         transform: translateY(-3px);
         box-shadow: 0 10px 26px rgba(67, 94, 190, 0.12);
     }
-    .modern-dash .recent-message {
+    .modern-dash .recent-message,
+    .modern-dash #comments-body tr {
+        cursor: pointer;
         border-radius: 0.75rem;
-        margin: 0 0.75rem;
         transition: background-color 0.15s ease;
     }
-    .modern-dash .recent-message:hover {
-        background-color: rgba(67, 94, 190, 0.06);
-    }
+    .modern-dash .recent-message { margin: 0 0.75rem; }
+    .modern-dash .recent-message:hover { background-color: rgba(67, 94, 190, 0.06); }
     .live-dot {
         width: 8px;
         height: 8px;
@@ -32,6 +38,23 @@
         display: inline-block;
         box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.2);
     }
+    .accent-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        padding: 0;
+        cursor: pointer;
+        transition: transform 0.15s ease;
+    }
+    .accent-dot:hover { transform: scale(1.15); }
+    .accent-dot.active { outline: 2px solid var(--dash-accent); outline-offset: 2px; }
+    .btn.btn-accent {
+        background-color: var(--dash-accent) !important;
+        border-color: var(--dash-accent) !important;
+        color: #fff !important;
+    }
+    .btn.btn-accent:hover { filter: brightness(0.92); color: #fff !important; }
 </style>
 {% endblock %}
 
@@ -42,11 +65,17 @@
         <p class="text-muted mb-0 small">Modern data-driven overview powered by <code>data.json</code></p>
     </div>
     <div class="d-flex align-items-center gap-2 flex-wrap">
+        <div id="accent-picker" class="d-inline-flex align-items-center gap-1 me-1" aria-label="Accent color">
+            <button type="button" class="accent-dot" data-color="#435ebe" style="background:#435ebe" title="Indigo"></button>
+            <button type="button" class="accent-dot" data-color="#008b75" style="background:#008b75" title="Emerald"></button>
+            <button type="button" class="accent-dot" data-color="#7c3aed" style="background:#7c3aed" title="Violet"></button>
+            <button type="button" class="accent-dot" data-color="#ea580c" style="background:#ea580c" title="Amber"></button>
+        </div>
         <span class="badge rounded-pill bg-light-success text-success px-3 py-2 d-inline-flex align-items-center gap-2">
             <span class="live-dot"></span> Live JSON
         </span>
         <span id="last-updated" class="text-muted small"></span>
-        <button id="refresh-data" type="button" class="btn btn-sm btn-primary rounded-pill px-3">Refresh</button>
+        <button id="refresh-data" type="button" class="btn btn-sm btn-accent rounded-pill px-3">Refresh</button>
     </div>
 </div>
 <div class="page-content modern-dash">
@@ -57,9 +86,13 @@
             <div class="row">
                 <div class="col-12">
                     <div class="card">
-                        <div class="card-header pb-0 d-flex justify-content-between align-items-center">
+                        <div class="card-header pb-0 d-flex flex-wrap justify-content-between align-items-center gap-2">
                             <h4 class="mb-0">Profile Visit</h4>
-                            <span class="badge bg-light-primary text-primary rounded-pill">Monthly</span>
+                            <div id="timeframe-tabs" class="btn-group btn-group-sm" role="group" aria-label="Timeframe">
+                                <button type="button" class="btn btn-outline-secondary rounded-start-pill px-3" data-tf="7d">7D</button>
+                                <button type="button" class="btn btn-outline-secondary px-3" data-tf="30d">30D</button>
+                                <button type="button" class="btn btn-accent rounded-end-pill px-3 active" data-tf="12m">12M</button>
+                            </div>
                         </div>
                         <div class="card-body">
                             <div id="chart-profile-visit"></div>
@@ -116,12 +149,12 @@
                     <form id="new-message-form" class="px-4 mt-2 d-none">
                         <div class="input-group input-group-sm">
                             <input id="new-message-name" type="text" class="form-control" placeholder="Name" required>
-                            <button class="btn btn-primary" type="submit">Add</button>
+                            <button class="btn btn-accent" type="submit">Add</button>
                         </div>
                     </form>
                     <div class="px-4">
                         <button id="toggle-message-btn" type="button"
-                            class="btn btn-block btn-xl btn-outline-primary rounded-pill font-bold mt-3">Start Conversation</button>
+                            class="btn btn-sm w-100 py-2 btn-outline-primary rounded-pill font-bold mt-3">Start Conversation</button>
                     </div>
                 </div>
             </div>
@@ -135,6 +168,31 @@
             </div>
         </div>
     </section>
+</div>
+
+<div class="modal fade" id="detail-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-0 pb-0">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="avatar avatar-md"><img id="modal-avatar" src="" alt=""></div>
+                    <div>
+                        <h5 id="modal-title" class="modal-title fw-bold mb-0"></h5>
+                        <small id="modal-sub" class="text-muted"></small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-body" class="mb-3"></p>
+                <form id="modal-reply-form" class="input-group input-group-sm">
+                    <input id="modal-reply-input" type="text" class="form-control" placeholder="Write a quick reply..." required>
+                    <button class="btn btn-accent" type="submit">Send</button>
+                </form>
+                <div id="modal-reply-status" class="small text-success mt-2 d-none"></div>
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}
 {% block js %}
