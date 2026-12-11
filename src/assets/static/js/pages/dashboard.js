@@ -28,39 +28,31 @@ const mountChart = (selector, options) => {
 
 const sparklineOptions = (color, data) => ({
   series: [{ name: "Visits", data }],
-  chart: { height: 80, type: "area", toolbar: { show: false } },
+  chart: { height: 75, type: "area", toolbar: { show: false }, sparkline: { enabled: true } },
   colors: [color],
-  stroke: { width: 2 },
-  grid: { show: false },
-  dataLabels: { enabled: false },
-  xaxis: {
-    labels: { show: false },
-    axisBorder: { show: false },
-    axisTicks: { show: false },
-  },
-  yaxis: { labels: { show: false } },
+  stroke: { curve: "smooth", width: 2.5 },
+  fill: { type: "gradient", gradient: { opacityFrom: 0.35, opacityTo: 0.05 } },
+  tooltip: { fixed: { enabled: false }, x: { show: false }, marker: { show: false } },
 })
 
 const renderStats = (stats) => {
-  const container = document.getElementById("stats-cards")
-  container.replaceChildren(
+  document.getElementById("stats-cards").replaceChildren(
     ...stats.map((s) => {
       const col = el("div", "col-6 col-lg-3 col-md-6")
       col.innerHTML = `
-        <div class="card"><div class="card-body px-4 py-4-5"><div class="row">
+        <div class="card kpi-card"><div class="card-body px-4 py-4-5"><div class="row align-items-center">
           <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start">
             <div class="stats-icon mb-2"><i></i></div>
           </div>
           <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-            <h6 class="text-muted font-semibold"></h6>
-            <h6 class="font-extrabold mb-0"></h6>
+            <h6 class="text-muted font-semibold mb-1"></h6>
+            <h5 class="font-extrabold mb-0"></h5>
           </div>
         </div></div></div>`
       col.querySelector(".stats-icon").classList.add(s.color)
       col.querySelector("i").className = s.icon
-      const [title, val] = col.querySelectorAll("h6")
-      title.textContent = s.label
-      val.textContent = s.value
+      col.querySelector("h6").textContent = s.label
+      col.querySelector("h5").textContent = s.value
       return col
     })
   )
@@ -71,8 +63,8 @@ const renderProfile = (user) => {
   const info = el("div", "ms-3 name")
   info.append(
     el("h5", "font-bold mb-0", user.name),
-    el("h6", "text-muted mb-0", user.handle),
-    el("small", "text-primary", user.role)
+    el("h6", "text-muted mb-1", user.handle),
+    el("span", "badge bg-light-primary text-primary rounded-pill", user.role)
   )
   wrap.append(makeAvatar(user.avatar, "avatar-xl", user.name), info)
   document.getElementById("user-profile").replaceChildren(wrap)
@@ -81,9 +73,9 @@ const renderProfile = (user) => {
 const renderMessages = (messages) => {
   document.getElementById("recent-messages").replaceChildren(
     ...messages.map((m) => {
-      const row = el("div", "recent-message d-flex px-4 py-3")
-      const meta = el("div", "name ms-4")
-      meta.append(el("h5", "mb-1", m.name), el("h6", "text-muted mb-0", m.handle))
+      const row = el("div", "recent-message d-flex px-3 py-2 align-items-center")
+      const meta = el("div", "name ms-3")
+      meta.append(el("h6", "mb-0 font-bold", m.name), el("small", "text-muted", m.handle))
       row.append(makeAvatar(m.avatar, "avatar-lg", m.name), meta)
       return row
     })
@@ -95,6 +87,7 @@ const renderComments = (query = "") => {
   const filtered = allComments.filter(
     (c) => c.name.toLowerCase().includes(q) || c.comment.toLowerCase().includes(q)
   )
+  document.getElementById("comments-count").textContent = filtered.length
   const tbody = document.getElementById("comments-body")
   if (!filtered.length) {
     const tr = el("tr")
@@ -120,20 +113,19 @@ const renderComments = (query = "") => {
 }
 
 const renderRegions = (regions) => {
-  const container = document.getElementById("region-stats")
-  container.replaceChildren(
+  document.getElementById("region-stats").replaceChildren(
     ...regions.map((r) => {
-      const row = el("div", "row mb-2")
+      const row = el("div", "row mb-3 align-items-center")
       row.innerHTML = `
         <div class="col-7 d-flex align-items-center">
           <svg class="bi" width="10" height="10"><use xlink:href="assets/static/images/bootstrap-icons.svg#circle-fill" /></svg>
-          <h5 class="mb-0 ms-3"></h5>
+          <h6 class="mb-0 ms-2 fw-semibold"></h6>
         </div>
-        <div class="col-5"><h5 class="mb-0 text-end"></h5></div>
-        <div class="col-12"><div></div></div>`
+        <div class="col-5"><h6 class="mb-0 text-end fw-bold"></h6></div>
+        <div class="col-12 mt-1"><div></div></div>`
       row.querySelector("svg").classList.add(r.dotClass)
-      row.querySelector(".col-7 h5").textContent = r.label
-      row.querySelector(".col-5 h5").textContent = r.total
+      row.querySelector(".col-7 h6").textContent = r.label
+      row.querySelector(".col-5 h6").textContent = r.total
       row.querySelector(".col-12 div").id = `chart-${r.id}`
       return row
     })
@@ -153,7 +145,9 @@ const renderDashboard = (data) => {
   renderRegions(data.regions || [])
 
   mountChart("#chart-profile-visit", {
-    chart: { type: "bar", height: 300 },
+    chart: { type: "bar", height: 300, toolbar: { show: false } },
+    plotOptions: { bar: { borderRadius: 6, columnWidth: "48%" } },
+    grid: { strokeDashArray: 4 },
     dataLabels: { enabled: false },
     series: [{ name: data.profileVisit.seriesName, data: data.profileVisit.values }],
     colors: "#435ebe",
@@ -164,10 +158,13 @@ const renderDashboard = (data) => {
     series: data.visitorsProfile.values,
     labels: data.visitorsProfile.labels,
     colors: data.visitorsProfile.colors,
-    chart: { type: "donut", width: "100%", height: "350px" },
+    chart: { type: "donut", width: "100%", height: "320px" },
     legend: { position: "bottom" },
-    plotOptions: { pie: { donut: { size: "30%" } } },
+    plotOptions: { pie: { donut: { size: "62%" } } },
   })
+
+  document.getElementById("last-updated").textContent =
+    `Updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
 }
 
 const loadDashboard = async () => {
@@ -197,9 +194,9 @@ msgForm.addEventListener("submit", (e) => {
   const name = input.value.trim()
   if (!name) return
   const list = document.getElementById("recent-messages")
-  const row = el("div", "recent-message d-flex px-4 py-3")
-  const meta = el("div", "name ms-4")
-  meta.append(el("h5", "mb-1", name), el("h6", "text-muted mb-0", `@${name.toLowerCase().replace(/\s+/g, "")}`))
+  const row = el("div", "recent-message d-flex px-3 py-2 align-items-center")
+  const meta = el("div", "name ms-3")
+  meta.append(el("h6", "mb-0 font-bold", name), el("small", "text-muted", `@${name.toLowerCase().replace(/\s+/g, "")}`))
   row.append(makeAvatar("assets/static/images/faces/1.jpg", "avatar-lg", name), meta)
   list.prepend(row)
   input.value = ""

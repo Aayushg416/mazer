@@ -5,29 +5,61 @@
 
 {% block styles %}
 <link rel="stylesheet" href="/assets/scss/iconly.scss">
+<style>
+    .modern-dash .card {
+        border: 1px solid rgba(100, 116, 139, 0.14);
+        border-radius: 1rem;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .modern-dash .kpi-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 26px rgba(67, 94, 190, 0.12);
+    }
+    .modern-dash .recent-message {
+        border-radius: 0.75rem;
+        margin: 0 0.75rem;
+        transition: background-color 0.15s ease;
+    }
+    .modern-dash .recent-message:hover {
+        background-color: rgba(67, 94, 190, 0.06);
+    }
+    .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #198754;
+        display: inline-block;
+        box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.2);
+    }
+</style>
 {% endblock %}
 
 {% block content %}
-<div class="page-heading d-flex flex-wrap justify-content-between align-items-center gap-2">
+<div class="page-heading d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
     <div>
-        <h3 class="mb-0">Profile Statistics</h3>
-        <small class="text-muted">Data-driven Mazer dashboard powered by <code>data.json</code></small>
+        <h3 class="mb-1 fw-bold">Profile Statistics</h3>
+        <p class="text-muted mb-0 small">Modern data-driven overview powered by <code>data.json</code></p>
     </div>
-    <div class="d-flex align-items-center gap-2">
-        <span class="badge bg-light-primary text-primary">Live JSON</span>
-        <button id="refresh-data" type="button" class="btn btn-sm btn-outline-primary">Refresh</button>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+        <span class="badge rounded-pill bg-light-success text-success px-3 py-2 d-inline-flex align-items-center gap-2">
+            <span class="live-dot"></span> Live JSON
+        </span>
+        <span id="last-updated" class="text-muted small"></span>
+        <button id="refresh-data" type="button" class="btn btn-sm btn-primary rounded-pill px-3">Refresh</button>
     </div>
 </div>
-<div class="page-content">
-    <div id="dashboard-error" class="alert alert-danger d-none" role="alert"></div>
+<div class="page-content modern-dash">
+    <div id="dashboard-error" class="alert alert-danger d-none rounded-3" role="alert"></div>
     <section class="row">
         <div class="col-12 col-lg-9">
             <div id="stats-cards" class="row"></div>
             <div class="row">
                 <div class="col-12">
                     <div class="card">
-                        <div class="card-header">
-                            <h4>Profile Visit</h4>
+                        <div class="card-header pb-0 d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0">Profile Visit</h4>
+                            <span class="badge bg-light-primary text-primary rounded-pill">Monthly</span>
                         </div>
                         <div class="card-body">
                             <div id="chart-profile-visit"></div>
@@ -38,22 +70,25 @@
             <div class="row">
                 <div class="col-12 col-xl-4">
                     <div class="card">
-                        <div class="card-header">
-                            <h4>Profile Visit</h4>
+                        <div class="card-header pb-0">
+                            <h4>Regional Visits</h4>
                         </div>
                         <div id="region-stats" class="card-body"></div>
                     </div>
                 </div>
                 <div class="col-12 col-xl-8">
                     <div class="card">
-                        <div class="card-header d-flex justify-content-between align-items-center gap-2">
-                            <h4 class="mb-0">Latest Comments</h4>
-                            <input id="comment-search" type="search" class="form-control form-control-sm w-auto"
+                        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <h4 class="mb-0">Latest Comments</h4>
+                                <span id="comments-count" class="badge rounded-pill bg-light-primary text-primary">0</span>
+                            </div>
+                            <input id="comment-search" type="search" class="form-control form-control-sm rounded-pill px-3 w-auto"
                                 placeholder="Filter comments..." aria-label="Filter comments">
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-hover table-lg">
+                                <table class="table table-hover table-lg align-middle">
                                     <thead>
                                         <tr>
                                             <th>Name</th>
@@ -73,8 +108,8 @@
                 <div id="user-profile" class="card-body py-4 px-4"></div>
             </div>
             <div class="card">
-                <div class="card-header">
-                    <h4>Recent Messages</h4>
+                <div class="card-header pb-2">
+                    <h4 class="mb-0">Recent Messages</h4>
                 </div>
                 <div class="card-content pb-4">
                     <div id="recent-messages"></div>
@@ -86,12 +121,12 @@
                     </form>
                     <div class="px-4">
                         <button id="toggle-message-btn" type="button"
-                            class="btn btn-block btn-xl btn-outline-primary font-bold mt-3">Start Conversation</button>
+                            class="btn btn-block btn-xl btn-outline-primary rounded-pill font-bold mt-3">Start Conversation</button>
                     </div>
                 </div>
             </div>
             <div class="card">
-                <div class="card-header">
+                <div class="card-header pb-0">
                     <h4>Visitors Profile</h4>
                 </div>
                 <div class="card-body">
