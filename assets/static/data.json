@@ -1,0 +1,119 @@
+{
+  "user": {
+    "name": "John Duck",
+    "handle": "@johnducky",
+    "role": "UI/UX Designer",
+    "avatar": "assets/static/images/faces/1.jpg"
+  },
+  "stats": [
+    { "label": "Profile Views", "value": "112,000", "trend": "+14.2%", "icon": "iconly-boldShow", "color": "purple" },
+    { "label": "Followers", "value": "183,000", "trend": "+8.6%", "icon": "iconly-boldProfile", "color": "blue" },
+    { "label": "Following", "value": "80,000", "trend": "-1.4%", "icon": "iconly-boldAdd-User", "color": "green" },
+    { "label": "Saved Post", "value": "112", "trend": "+22.0%", "icon": "iconly-boldBookmark", "color": "red" }
+  ],
+  "profileVisit": {
+    "seriesName": "Visits",
+    "timeframes": {
+      "7d": {
+        "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        "values": [18, 26, 22, 34, 29, 41, 38]
+      },
+      "30d": {
+        "labels": ["Week 1", "Week 2", "Week 3", "Week 4"],
+        "values": [84, 112, 96, 134]
+      },
+      "12m": {
+        "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        "values": [9, 20, 30, 20, 10, 20, 30, 20, 10, 20, 30, 20]
+      }
+    }
+  },
+  "regions": [
+    {
+      "id": "europe",
+      "label": "Europe",
+      "total": 862,
+      "color": "#5350e9",
+      "dotClass": "text-primary",
+      "values": [310, 800, 600, 430, 540, 340, 605, 805, 430, 540, 340, 605]
+    },
+    {
+      "id": "america",
+      "label": "America",
+      "total": 375,
+      "color": "#008b75",
+      "dotClass": "text-success",
+      "values": [210, 420, 380, 510, 490, 320, 460, 590, 410, 480, 390, 520]
+    },
+    {
+      "id": "india",
+      "label": "India",
+      "total": 625,
+      "color": "#ffc434",
+      "dotClass": "text-warning",
+      "values": [280, 540, 490, 610, 520, 430, 670, 720, 580, 610, 550, 690]
+    },
+    {
+      "id": "indonesia",
+      "label": "Indonesia",
+      "total": 1025,
+      "color": "#dc3545",
+      "dotClass": "text-danger",
+      "values": [410, 760, 690, 580, 720, 640, 810, 920, 740, 830, 790, 950]
+    }
+  ],
+  "visitorsProfile": {
+    "labels": ["Male", "Female"],
+    "values": [70, 30],
+    "colors": ["#435ebe", "#55c6e8"]
+  },
+  "comments": [
+    {
+      "name": "Si Cantik",
+      "time": "12m ago",
+      "avatar": "assets/static/images/faces/5.jpg",
+      "comment": "Congratulations on your graduation!"
+    },
+    {
+      "name": "Si Ganteng",
+      "time": "1h ago",
+      "avatar": "assets/static/images/faces/2.jpg",
+      "comment": "Wow amazing design! Can you make another tutorial for this design?"
+    },
+    {
+      "name": "Singh Eknoor",
+      "time": "3h ago",
+      "avatar": "assets/static/images/faces/8.jpg",
+      "comment": "What a stunning design! You are so talented and creative!"
+    },
+    {
+      "name": "Rani Jhadav",
+      "time": "5h ago",
+      "avatar": "assets/static/images/faces/3.jpg",
+      "comment": "I love your design! It's so beautiful and unique! How did you learn to do this?"
+    }
+  ],
+  "messages": [
+    {
+      "name": "Hank Schrader",
+      "handle": "@hankschrader",
+      "time": "5m ago",
+      "avatar": "assets/static/images/faces/4.jpg",
+      "preview": "Hey! Can we review the new dashboard metrics before Friday?"
+    },
+    {
+      "name": "Dean Winchester",
+      "handle": "@imdean",
+      "time": "2h ago",
+      "avatar": "assets/static/images/faces/5.jpg",
+      "preview": "Just pushed the updated assets to the staging branch."
+    },
+    {
+      "name": "John Dodol",
+      "handle": "@dodoljohn",
+      "time": "1d ago",
+      "avatar": "assets/static/images/faces/1.jpg",
+      "preview": "Loved the clean layout—let's sync on the next sprint."
+    }
+  ]
+}
