@@ -1,4 +1,28 @@
-<h1 align="center">Mazer Dashboard</h1>
+<h1 align="center">Mazer Dashboard — Data-Driven Customization</h1>
+
+## Task 3 Customization Overview
+
+This fork customizes [Mazer](https://github.com/zuramai/mazer) with a minimal, zero-bloat data-driven dashboard:
+
+- **External Data Source ([src/assets/static/data.json](src/assets/static/data.json)):** Stores KPI stats, user profile, recent messages, comments, monthly visits, regional sparklines, and visitor demographics.
+- **Minimal UI/UX Enhancements ([src/index.html](src/index.html)):**
+  - Added a header toolbar with a `Live JSON` badge and a **Refresh** button to reload data on demand.
+  - Added live **Filter comments...** search input on the Latest Comments table.
+  - Wired **Start Conversation** to toggle a lightweight inline form that prepends a new conversation to Recent Messages.
+- **Data-Binding Logic ([src/assets/static/js/pages/dashboard.js](src/assets/static/js/pages/dashboard.js)):**
+  - Uses native `fetch()` to load `assets/static/data.json` and renders all cards, tables, and ApexCharts instances cleanly using `textContent` and shared helpers (no extra libraries).
+
+### Setup & Run
+
+```sh
+npm install --legacy-peer-deps
+npm run dev       # Start local dev server at http://localhost:5173
+npm run build     # Build production bundle into dist/
+```
+
+---
+
+<h2 align="center">Original Mazer README</h2>
 
 ![Mazer Screenshot](https://user-images.githubusercontent.com/45036724/167523601-9d20fb17-1989-488f-b619-cb53c0db8898.png)
 
